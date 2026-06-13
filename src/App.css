@@ -1,0 +1,288 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: 'Segoe UI', 'Hiragino Sans', 'Yu Gothic UI', sans-serif;
+  background: #f4f5f7;
+  color: #1c2024;
+}
+
+.app {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+}
+
+/* ---------- ヘッダー ---------- */
+.app-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 16px;
+  background: #fff;
+  border-bottom: 1px solid #e0e0e0;
+  flex-wrap: wrap;
+}
+
+.app-header h1 {
+  font-size: 18px;
+  margin: 0;
+  white-space: nowrap;
+}
+
+.open-btn {
+  padding: 6px 14px;
+  border: none;
+  border-radius: 6px;
+  background: #3b5bdb;
+  color: #fff;
+  font-size: 14px;
+  cursor: pointer;
+}
+.open-btn:hover {
+  background: #2f4ec0;
+}
+
+.paper-name {
+  flex: 1;
+  min-width: 200px;
+  padding: 6px 10px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  font-size: 14px;
+}
+
+.tabs {
+  display: flex;
+  gap: 4px;
+}
+.tab {
+  padding: 6px 12px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  background: #fff;
+  cursor: pointer;
+  font-size: 13px;
+}
+.tab.active {
+  background: #1c2024;
+  color: #fff;
+  border-color: #1c2024;
+}
+
+/* ---------- 2ペインレイアウト ---------- */
+.app-main {
+  display: flex;
+  flex: 1;
+  min-height: 0; /* 子のスクロールを効かせるために必要 */
+}
+
+.pane {
+  overflow-y: auto;
+  min-width: 0;
+}
+
+.pdf-pane {
+  flex: 1.2;
+  background: #525659; /* PDFビューアらしい暗背景 */
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 16px 0;
+}
+
+.side-pane {
+  flex: 1;
+  background: #fff;
+  border-left: 1px solid #e0e0e0;
+  padding: 12px;
+}
+
+/* ---------- PDF表示 ---------- */
+.pdf-container .react-pdf__Page {
+  margin: 0 auto 16px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
+}
+
+.pdf-placeholder {
+  margin: auto;
+  text-align: center;
+  color: #ddd;
+  font-size: 16px;
+}
+.pdf-placeholder .hint {
+  font-size: 13px;
+  color: #aaa;
+}
+
+.pdf-loading {
+  color: #ddd;
+  text-align: center;
+  margin-top: 40px;
+}
+
+/* ---------- 選択ポップアップ ---------- */
+.selection-popup {
+  position: fixed;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 4px;
+  background: #fff;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  padding: 6px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.25);
+  z-index: 1000;
+}
+
+.popup-btn {
+  border: none;
+  border-radius: 6px;
+  color: #fff;
+  font-size: 12px;
+  padding: 6px 10px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.popup-btn:hover {
+  filter: brightness(1.1);
+}
+
+/* ---------- クリップ一覧 ---------- */
+.list-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 12px;
+  font-size: 13px;
+}
+.count {
+  color: #666;
+}
+
+.empty {
+  color: #888;
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.clip-card {
+  border: 1px solid #e0e0e0;
+  border-radius: 8px;
+  padding: 10px 12px;
+  margin-bottom: 10px;
+  background: #fafafa;
+}
+
+.clip-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+}
+
+.badge {
+  color: #fff;
+  border-radius: 4px;
+  padding: 2px 8px;
+  font-size: 11px;
+  white-space: nowrap;
+}
+
+.meta {
+  color: #666;
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.delete-btn {
+  border: none;
+  background: none;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+.clip-text {
+  margin: 8px 0;
+  padding: 6px 10px;
+  border-left: 3px solid #3b5bdb;
+  background: #fff;
+  font-size: 13px;
+  line-height: 1.6;
+  max-height: 100px;
+  overflow-y: auto;
+}
+
+.clip-fields {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.clip-fields input,
+.clip-fields textarea {
+  width: 100%;
+  padding: 5px 8px;
+  border: 1px solid #ddd;
+  border-radius: 5px;
+  font-size: 13px;
+  font-family: inherit;
+}
+
+/* ---------- 整理表 ---------- */
+.csv-btn {
+  margin-left: auto;
+  padding: 6px 14px;
+  border: none;
+  border-radius: 6px;
+  background: #30a46c;
+  color: #fff;
+  font-size: 13px;
+  cursor: pointer;
+}
+.csv-btn:disabled {
+  background: #aaa;
+  cursor: not-allowed;
+}
+
+.clip-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12px;
+}
+.clip-table th,
+.clip-table td {
+  border: 1px solid #ddd;
+  padding: 5px 6px;
+  text-align: left;
+  vertical-align: top;
+}
+.clip-table th {
+  background: #f0f1f3;
+  white-space: nowrap;
+}
+.clip-table input,
+.clip-table select {
+  width: 100%;
+  min-width: 80px;
+  border: 1px solid transparent;
+  background: transparent;
+  font-size: 12px;
+  padding: 2px;
+}
+.clip-table input:focus {
+  border-color: #3b5bdb;
+  background: #fff;
+  outline: none;
+}
+.clip-table .excerpt {
+  max-width: 220px;
+  max-height: 60px;
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+}
